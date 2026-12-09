@@ -25,6 +25,10 @@ Optional:
             - value (required)
         - synonyms (optional, block):
             - value (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - value_selection_setting (block):
         - advanced_recognition_setting (optional, block):
             - audio_recognition_strategy (optional)
@@ -64,6 +68,11 @@ EOT
         value = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     value_selection_setting = optional(list(object({
       advanced_recognition_setting = optional(list(object({
         audio_recognition_strategy = optional(string)

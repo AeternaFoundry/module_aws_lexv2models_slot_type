@@ -59,6 +59,15 @@ resource "aws_lexv2models_slot_type" "lexv2models_slot_types" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "value_selection_setting" {
     for_each = each.value.value_selection_setting != null ? each.value.value_selection_setting : []
     content {
